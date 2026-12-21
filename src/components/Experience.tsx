@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { ArrowUpRight, Award, GraduationCap } from 'lucide-react'
 import { credentials, education, experience } from '../data/profile'
+import { SectionId } from '../types/audience'
 import { SectionHeader } from './ui/SectionHeader'
 import { Reveal } from './ui/Reveal'
 import { Tag } from './ui/Tag'
@@ -15,7 +16,7 @@ export function Experience() {
     <section id="experience" aria-labelledby="experience-title" className="scroll-mt-20 border-t border-line py-28 md:py-36">
       <div className="container-page">
         <SectionHeader
-          index="04"
+          section={SectionId.Experience}
           label="Experience"
           id="experience-title"
           title={

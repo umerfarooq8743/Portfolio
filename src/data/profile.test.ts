@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import { parseCount } from '../lib/count'
-import { experience, navItems, profile, projects, stats } from './profile'
+import { experience, profile, projects, stats } from './profile'
 
 const isHttps = (href: string) => {
   const u = new URL(href)
@@ -122,8 +122,7 @@ describe('profile', () => {
     expect(profile.cv).toMatch(/^\/.+\.pdf$/)
   })
 
-  it('has unique navigation targets', () => {
-    const ids = navItems.map((n) => n.id)
-    expect(new Set(ids).size).toBe(ids.length)
+  it('points every photo at a file in public/', () => {
+    for (const src of [profile.photo, profile.avatar, profile.portrait]) expect(src).toMatch(/^\/[\w-]+\.jpg$/)
   })
 })

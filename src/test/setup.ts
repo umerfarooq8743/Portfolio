@@ -9,6 +9,10 @@ if (hasDom) {
   afterEach(() => {
     cleanup()
     window.location.hash = ''
+    // The audience choice lives in localStorage and on <html>; start every test fresh.
+    window.localStorage.clear()
+    delete document.documentElement.dataset.audience
+    document.body.style.overflow = ''
   })
 
   // jsdom has no IntersectionObserver (Reveal, motion's useInView) — nothing ever intersects.

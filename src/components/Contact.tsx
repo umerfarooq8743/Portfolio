@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Download } from 'lucide-react'
 import { profile } from '../data/profile'
+import { SectionId } from '../types/audience'
+import { mailtoHref } from '../lib/dom'
+import { useAudience, useSectionNumber } from '../hooks/useAudience'
 import { Reveal } from './ui/Reveal'
 import { GitHubIcon, LinkedInIcon } from './ui/BrandIcons'
 
@@ -10,6 +13,9 @@ const channels = [
 ]
 
 export function Contact() {
+  const { contact } = useAudience().config
+  const index = useSectionNumber(SectionId.Contact)
+  const mailto = mailtoHref(profile.email, contact.subject)
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle')
   const timer = useRef<number | undefined>(undefined)
 
@@ -27,34 +33,35 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 border-t border-line py-28 md:py-36">
+    <section id={SectionId.Contact} aria-labelledby="contact-title" className="scroll-mt-20 border-t border-line py-28 md:py-36">
       <div className="container-page">
         <Reveal>
           <div className="surface edge-signal relative isolate overflow-hidden rounded-[var(--radius-xl)] px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
             <div
               aria-hidden="true"
-              className="absolute -right-40 -bottom-56 -z-10 size-[38rem] rounded-full bg-[radial-gradient(closest-side,rgba(255,107,61,0.22),transparent)]"
+              className="absolute -right-40 -bottom-56 -z-10 size-[38rem] rounded-full glow [--glow-a:22%]"
             />
             <div aria-hidden="true" className="column-guides absolute inset-0 -z-10 opacity-60" />
 
             <p className="label flex items-center gap-3">
-              <span className="text-signal-soft">07</span>
-              <span aria-hidden="true" className="h-px w-6 bg-line-strong" />
+              {index && (
+                <>
+                  <span className="text-signal-soft">{index}</span>
+                  <span aria-hidden="true" className="h-px w-6 bg-line-strong" />
+                </>
+              )}
               Contact
             </p>
 
             <h2 id="contact-title" className="mt-8 max-w-[16ch] font-display text-[clamp(2.4rem,1.2rem+4.6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-fg">
-              Building something that has to <span className="text-signal">just work?</span>
+              {contact.title} <span className="text-accent-gradient">{contact.accent}</span>
             </h2>
-            <p className="text-lead mt-8 max-w-[52ch] text-pretty text-fg-muted">
-              Whether it’s a role, a product or an integration problem, I’d like to hear about it. Email is the fastest
-              way to reach me.
-            </p>
+            <p className="text-lead mt-8 max-w-[52ch] text-pretty text-fg-muted">{contact.intro}</p>
 
             {/* Email as the primary action */}
             <div className="mt-12 flex flex-col gap-4 border-y border-line py-6 lg:flex-row lg:items-center lg:justify-between">
               <a
-                href={`mailto:${profile.email}`}
+                href={mailto}
                 className="group min-w-0 font-display text-[clamp(1.15rem,0.7rem+2.2vw,2.4rem)] font-semibold tracking-[-0.03em] break-all text-fg transition-colors hover:text-signal-soft sm:break-normal"
               >
                 {profile.email}
@@ -77,10 +84,10 @@ export function Contact() {
                   {copied === 'done' ? 'Copied' : copied === 'failed' ? 'Copy failed' : 'Copy email'}
                 </button>
                 <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-signal px-6 text-sm font-semibold text-signal-ink shadow-signal transition-colors hover:bg-[#ff7d55] sm:flex-none"
+                  href={mailto}
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-signal px-6 text-sm font-semibold text-signal-ink shadow-signal transition-colors hover:bg-signal-hover sm:flex-none"
                 >
-                  Send email
+                  {contact.primaryLabel}
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
               </div>

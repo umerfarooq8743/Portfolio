@@ -45,8 +45,14 @@ describe('findProject', () => {
 
   it('only maps legacy ids to projects that exist', () => {
     for (const [from, to] of Object.entries(legacyProjectIds)) {
-      expect(projects.some((p) => p.id === from), `${from} must be retired`).toBe(false)
-      expect(projects.some((p) => p.id === to), `${to} must exist`).toBe(true)
+      expect(
+        projects.some((p) => p.id === from),
+        `${from} must be retired`,
+      ).toBe(false)
+      expect(
+        projects.some((p) => p.id === to),
+        `${to} must exist`,
+      ).toBe(true)
     }
   })
 })

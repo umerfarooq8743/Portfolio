@@ -1,5 +1,6 @@
 import { Award, Download } from 'lucide-react'
 import { profile } from '../data/profile'
+import { SectionId } from '../types/audience'
 import { SectionHeader } from './ui/SectionHeader'
 import { Reveal } from './ui/Reveal'
 
@@ -32,7 +33,7 @@ export function About() {
     <section id="about" aria-labelledby="about-title" className="scroll-mt-20 border-t border-line py-28 md:py-36">
       <div className="container-page">
         <SectionHeader
-          index="03"
+          section={SectionId.About}
           label="About"
           id="about-title"
           title={
@@ -46,21 +47,22 @@ export function About() {
           {/* Portrait + facts */}
           <Reveal className="lg:col-span-4">
             <div className="surface overflow-hidden rounded-[var(--radius-xl)] lg:sticky lg:top-28">
-              <div className="flex items-center gap-4 p-5">
+              <figure className="relative">
                 <img
-                  src={profile.photo}
-                  alt="Portrait of Umer Farooq"
-                  width={72}
-                  height={72}
+                  src={profile.portrait}
+                  alt={`Portrait of ${profile.name}`}
+                  width={1040}
+                  height={1300}
                   loading="lazy"
                   decoding="async"
-                  className="size-[4.5rem] rounded-2xl object-cover ring-1 ring-white/10"
+                  className="aspect-[4/5] max-h-[24rem] w-full object-cover object-[50%_18%]"
                 />
-                <div>
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-bg-raised via-bg-raised/70 to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-5">
                   <p className="font-display text-lg font-semibold tracking-[-0.01em] text-fg">{profile.name}</p>
                   <p className="text-sm text-fg-muted">Full-stack software engineer</p>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
               <dl className="border-t border-line">
                 {facts.map((f) => (
                   <div key={f.term} className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-line px-5 py-3.5 text-sm last:border-b-0">

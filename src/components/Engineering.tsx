@@ -1,5 +1,6 @@
 import { Bot } from 'lucide-react'
 import { approach } from '../data/profile'
+import { SectionId } from '../types/audience'
 import { SectionHeader } from './ui/SectionHeader'
 import { Reveal } from './ui/Reveal'
 import { IntegrationMap } from './IntegrationMap'
@@ -12,7 +13,7 @@ export function Engineering() {
     <section id="engineering" aria-labelledby="engineering-title" className="scroll-mt-20 border-t border-line py-28 md:py-36">
       <div className="container-page">
         <SectionHeader
-          index="02"
+          section={SectionId.Engineering}
           label="Engineering"
           id="engineering-title"
           title={
@@ -33,7 +34,7 @@ export function Engineering() {
               <article className="relative flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-fg p-6 text-bg shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)] sm:p-8">
                 <div
                   aria-hidden="true"
-                  className="absolute -top-24 -right-24 size-64 rounded-full bg-[radial-gradient(closest-side,rgba(255,107,61,0.28),transparent)]"
+                  className="absolute -top-24 -right-24 size-64 rounded-full glow [--glow-a:28%]"
                 />
                 <div className="relative flex items-center justify-between">
                   <span className="grid size-11 place-items-center rounded-xl bg-bg text-fg">
