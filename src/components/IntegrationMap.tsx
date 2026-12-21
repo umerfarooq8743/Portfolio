@@ -37,16 +37,14 @@ import {
   notifyItems,
   ntNodes,
 } from '../lib/integrationMap'
+import { useAudience } from '../hooks/useAudience'
 
-/* ---------- colours (mirror the theme tokens in index.css) ---------- */
-const C = {
-  bg: '#0a0a0b',
-  fg: '#f3f1ec',
-  muted: '#a8a59e',
-  subtle: '#827f78',
-  signal: '#ff6b3d',
-  signalSoft: '#ff9a72',
-  ice: '#a9c1ff',
+/* ---------- colours: neutrals mirror index.css, accents follow the active audience ---------- */
+const neutrals = { bg: '#0a0a0b', fg: '#f3f1ec', muted: '#a8a59e', subtle: '#827f78' } as const
+
+function useMapColors() {
+  const { palette } = useAudience()
+  return { ...neutrals, signal: palette.signal, signalSoft: palette.signalSoft, ice: palette.ice }
 }
 const mono = 'var(--font-mono)'
 const sans = 'var(--font-sans)'
@@ -56,6 +54,7 @@ type Active = string | null
 
 /* ---------- desktop SVG ---------- */
 function MapSvg({ active, onActive }: { active: Active; onActive: (id: Active) => void }) {
+  const C = useMapColors()
   const state = (id: string) => nodeState(active, id)
   const node = (id: string) => ({
     className: 'imap-node',
@@ -365,7 +364,7 @@ function GroupLabel({ label, count }: { label: string; count?: string }) {
 function FlowConnector() {
   return (
     <div aria-hidden="true" className="relative mx-auto my-3 h-10 w-px bg-gradient-to-b from-ice/40 to-signal/70">
-      <span className="imap-drop absolute top-0 -left-[2px] size-[5px] rounded-full bg-signal-soft shadow-[0_0_10px_rgba(255,154,114,0.85)]" />
+      <span className="imap-drop absolute top-0 -left-[2px] size-[5px] rounded-full bg-signal-soft shadow-[0_0_10px_color-mix(in_oklab,var(--color-signal-soft)_85%,transparent)]" />
     </div>
   )
 }
@@ -391,10 +390,10 @@ function MapFlow() {
 
       <FlowConnector />
 
-      <div className="relative overflow-hidden rounded-2xl border border-signal/45 bg-[linear-gradient(180deg,rgba(255,107,61,0.15),rgba(255,107,61,0.03))] p-5 shadow-[0_24px_60px_-32px_rgba(255,107,61,0.7)]">
+      <div className="relative overflow-hidden rounded-2xl border border-signal/45 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-signal)_15%,transparent),color-mix(in_oklab,var(--color-signal)_3%,transparent))] p-5 shadow-[0_24px_60px_-32px_color-mix(in_oklab,var(--color-signal)_70%,transparent)]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 left-1/2 size-56 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,107,61,0.28),transparent)]"
+          className="pointer-events-none absolute -top-20 left-1/2 size-56 -translate-x-1/2 rounded-full glow [--glow-a:28%]"
         />
         <p className="label relative flex items-center gap-2 text-signal-soft">
           <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
@@ -460,7 +459,7 @@ export function IntegrationMap() {
     <figure className="surface edge-signal overflow-hidden p-0">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-5 py-3.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-signal shadow-[0_0_8px_rgba(255,107,61,0.8)]" />
+          <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-signal shadow-[0_0_8px_color-mix(in_oklab,var(--color-signal)_80%,transparent)]" />
           <span className="label">WinqoHub · integration map</span>
         </div>
         <div className="flex shrink-0 items-center gap-3">

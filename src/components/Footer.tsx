@@ -1,9 +1,18 @@
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
-import { navItems, profile } from '../data/profile'
+import { ArrowUp, ArrowUpRight, Repeat } from 'lucide-react'
+import { profile } from '../data/profile'
+import { audiences, navWithContact } from '../data/audiences'
+import { otherAudience } from '../lib/audience'
+import { useAudience } from '../hooks/useAudience'
 
 const linkClass = 'inline-flex min-h-6 items-center py-1 text-fg-muted transition-colors hover:text-fg'
 
 export function Footer() {
+  const { audience, config, choose } = useAudience()
+  const other = otherAudience(audience)
+  const switchView = () => {
+    choose(other)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
   const year = new Date().getFullYear()
   return (
     <footer className="relative overflow-hidden border-t border-line">
@@ -24,7 +33,7 @@ export function Footer() {
         <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
           <p className="label mb-5">Navigate</p>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
-            {[...navItems, { id: 'contact', label: 'Contact' }].map((item) => (
+            {navWithContact(config).map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} className={linkClass}>
                   {item.label}
@@ -74,10 +83,20 @@ export function Footer() {
           <p>
             © {year} {profile.name}. Built with React, TypeScript and Tailwind CSS.
           </p>
-          <a href="#top" className="inline-flex min-h-6 items-center gap-1.5 py-1 transition-colors hover:text-fg">
-            Back to top
-            <ArrowUp className="size-3.5" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <button
+              type="button"
+              onClick={switchView}
+              className="inline-flex min-h-6 items-center gap-1.5 py-1 text-signal-soft transition-colors hover:text-fg"
+            >
+              <Repeat className="size-3.5" aria-hidden="true" />
+              Switch to the {audiences[other].viewName}
+            </button>
+            <a href="#top" className="inline-flex min-h-6 items-center gap-1.5 py-1 transition-colors hover:text-fg">
+              Back to top
+              <ArrowUp className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

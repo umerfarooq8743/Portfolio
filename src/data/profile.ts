@@ -17,7 +17,12 @@ export const profile = {
   experience: '4+ years',
   currentRole: 'Software Engineer at i-Splendid',
   email: 's.m.umerfarooq8743@gmail.com',
+  /** Square photo used for social cards and structured data (index.html). */
   photo: '/umer-farooq.jpg',
+  /** Sharpened head-and-shoulders crop for small avatars (welcome screen, About). */
+  avatar: '/umer-farooq-face.jpg',
+  /** Sharpened 4:5 portrait for the About section. */
+  portrait: '/umer-farooq-portrait.jpg',
   cv: '/Umer-Farooq-CV.pdf',
   links: {
     linkedin: 'https://www.linkedin.com/in/umerfarooq-dev',
@@ -25,14 +30,6 @@ export const profile = {
     githubRepos: 'https://github.com/umerfarooq8743?tab=repositories',
   },
 } as const
-
-export const navItems = [
-  { id: 'work', label: 'Work' },
-  { id: 'engineering', label: 'Engineering' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-] as const
 
 /* ------------------------------------------------------------------ */
 /* Projects                                                            */
@@ -269,11 +266,11 @@ export const projects: Project[] = [
     kind: 'Multi-tenant Customs Clearing & Freight Forwarding ERP',
     context: 'Independent build',
     period: '2026',
-    status: 'Live · active development',
+    status: 'Live · all modules complete',
     problem:
       'Every import shipment means documents, a goods declaration, duty, delivery orders, transport, empty returns, expenses and a bill — usually tracked across paper files and spreadsheets.',
     summary:
-      'A multi-tenant SaaS ERP for customs-clearing agents and freight forwarders: from the moment a bill of lading arrives to the day the job file is billed, paid and closed — every step under one job-file number. I designed and built it end to end.',
+      'A multi-tenant SaaS ERP for customs-clearing agents and freight forwarders: from the moment a bill of lading arrives to the day the job file is billed, paid and closed — every step under one job-file number. I designed and built it end to end, and every module is now complete and live.',
     role: 'Full-stack — architecture, API and web app',
     stack: [
       'React 18',
@@ -437,7 +434,7 @@ export const projects: Project[] = [
           body: 'Clearing has many steps and many people. A next-step card, expiry alerts and a close-file checklist keep each file moving and stop anything from being forgotten.',
         },
       ],
-      note: 'Manifest ERP is live and in active development — sign up to create a company and explore it. Company names in the demo data are fictional.',
+      note: 'Manifest ERP is live with every module complete — sign up to create a company and explore it. Company names in the demo data are fictional.',
     },
     links: [{ label: 'Open live app', href: 'https://app-manifest-erp.vercel.app/' }],
   },

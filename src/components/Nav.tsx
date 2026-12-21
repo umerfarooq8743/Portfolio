@@ -1,12 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react'
-import { navItems, profile } from '../data/profile'
+import { profile } from '../data/profile'
+import { navWithContact } from '../data/audiences'
+import { lockBodyScroll, wrapFocus } from '../lib/dom'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { useAudience } from '../hooks/useAudience'
 import { GitHubIcon, LinkedInIcon } from './ui/BrandIcons'
 
-const sectionIds = [...navItems.map((n) => n.id), 'contact']
-
 export function Nav() {
+  const { config } = useAudience()
+  const links = useMemo(() => navWithContact(config), [config])
+  const sectionIds = useMemo(() => links.map((n) => n.id), [links])
   const active = useActiveSection(sectionIds)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -23,8 +27,7 @@ export function Nav() {
   // Mobile menu: lock scroll, close on Escape / desktop resize, keep focus inside.
   useEffect(() => {
     if (!open) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const restoreScroll = lockBodyScroll()
     panelRef.current?.querySelector<HTMLElement>('a')?.focus()
 
     const onKey = (e: KeyboardEvent) => {
@@ -33,17 +36,8 @@ export function Nav() {
         toggleRef.current?.focus()
         return
       }
-      if (e.key !== 'Tab' || !panelRef.current || !toggleRef.current) return
-      const focusables = [toggleRef.current, ...panelRef.current.querySelectorAll<HTMLElement>('a')]
-      const first = focusables[0]
-      const last = focusables[focusables.length - 1]
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault()
-        first.focus()
-      }
+      if (!panelRef.current || !toggleRef.current) return
+      wrapFocus(e, [toggleRef.current, ...panelRef.current.querySelectorAll<HTMLElement>('a')], document.activeElement)
     }
     const mq = window.matchMedia('(min-width: 1024px)')
     const onMq = () => {
@@ -52,7 +46,7 @@ export function Nav() {
     document.addEventListener('keydown', onKey)
     mq.addEventListener('change', onMq)
     return () => {
-      document.body.style.overflow = prevOverflow
+      restoreScroll()
       document.removeEventListener('keydown', onKey)
       mq.removeEventListener('change', onMq)
     }
@@ -86,14 +80,15 @@ export function Nav() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="font-display text-[0.95rem] font-semibold tracking-tight text-fg">{profile.name}</span>
-            <span className="mt-1 hidden font-mono text-[0.65rem] tracking-[0.12em] text-fg-subtle uppercase sm:block">
-              Full-stack engineer
+            <span className="mt-1 hidden items-center gap-1.5 font-mono text-[0.65rem] tracking-[0.12em] text-fg-subtle uppercase sm:flex">
+              <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-ok" />
+              {config.availability}
             </span>
           </span>
         </a>
 
         <ul className="hidden items-center rounded-full border border-line bg-white/[0.025] p-1 lg:flex">
-          {navItems.map((item) => {
+          {config.nav.map((item) => {
             const isActive = active === item.id
             return (
               <li key={item.id}>
@@ -136,19 +131,23 @@ export function Nav() {
           >
             <LinkedInIcon className="size-[17px]" />
           </a>
+          {config.navSecondary && (
+            <a
+              href={config.navSecondary.href}
+              download={config.navSecondary.download || undefined}
+              className="group ml-1 inline-flex h-10 items-center gap-1.5 rounded-full border border-line-strong px-4 text-sm font-medium text-fg transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+            >
+              {config.navSecondary.label}
+              {config.navSecondary.download && (
+                <Download className="size-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+              )}
+            </a>
+          )}
           <a
-            href={profile.cv}
-            download
-            className="group ml-1 inline-flex h-10 items-center gap-1.5 rounded-full border border-line-strong px-4 text-sm font-medium text-fg transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+            href={config.navCta.href}
+            className="shine group inline-flex h-10 items-center gap-1.5 rounded-full bg-signal pr-3.5 pl-4.5 text-sm font-semibold text-signal-ink shadow-signal transition-colors hover:bg-signal-hover"
           >
-            CV
-            <Download className="size-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-          </a>
-          <a
-            href="#contact"
-            className="shine group inline-flex h-10 items-center gap-1.5 rounded-full bg-signal pr-3.5 pl-4.5 text-sm font-semibold text-signal-ink shadow-signal transition-colors hover:bg-[#ff7d55]"
-          >
-            Let’s talk
+            {config.navCta.label}
             <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </a>
         </div>
@@ -173,7 +172,7 @@ export function Nav() {
           className="mx-auto mt-2 flex max-h-[calc(100dvh-5.5rem)] flex-col overflow-y-auto rounded-[var(--radius-xl)] border border-line-strong bg-bg-raised shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] lg:hidden"
         >
           <ul className="flex flex-col px-6 pt-4">
-            {[...navItems, { id: 'contact', label: 'Contact' }].map((item, i) => (
+            {links.map((item, i) => (
               <li key={item.id} className="intro border-b border-line" style={{ ['--intro-delay' as string]: `${i * 45}ms` }}>
                 <a
                   href={`#${item.id}`}
@@ -182,7 +181,7 @@ export function Nav() {
                   className="flex items-baseline justify-between py-5"
                 >
                   <span className="font-display text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-fg">{item.label}</span>
-                  <span className="font-mono text-xs text-fg-subtle">0{i + 1}</span>
+                  <span className="font-mono text-xs text-fg-subtle">{String(i + 1).padStart(2, '0')}</span>
                 </a>
               </li>
             ))}

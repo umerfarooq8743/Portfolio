@@ -30,6 +30,7 @@ I'm a software engineer at **i-Splendid** with 4+ years of experience building b
 
 ## Features
 
+- Two views from one site: a welcome screen asks whether the visitor needs something built or is hiring, then shows a **project view** (services, process, case studies; orange accent) or a **hiring view** (engineering depth, experience, skills, CV; blue accent). The choice is remembered, can be switched from the footer, and can be shared directly with `/#clients` or `/#companies`
 - Responsive, dark design built from a custom design system (Tailwind CSS v4 tokens)
 - Full-screen case studies that expand out of the clicked card, with animated pipelines, metrics and prev/next navigation; deep-linkable at `#work/<id>`
 - Motion: word-by-word hero reveal, pointer-parallax light, count-up stats, cursor spotlight cards, tech marquee, scroll progress and a self-drawing experience timeline (Motion)
@@ -82,16 +83,22 @@ Then open http://localhost:5173.
 
 ## Editing content
 
-All text lives in **`src/data/profile.ts`**: projects, experience, skills, links and stats. Most updates need no component changes.
+All text lives in **`src/data/`**: projects, experience, skills, links and stats in `profile.ts`; each view's navigation, section order, hero and contact copy in `audiences.ts`; services, process and reasons for clients in `client.ts`. Most updates need no component changes.
 
 ```
 src/
-├── data/profile.ts      ← all portfolio content
-├── components/          ← page sections (Hero, About, Projects, Experience, …)
+├── types/audience.ts    ← shared enums (Audience, SectionId) and interfaces
+├── data/profile.ts      ← portfolio content
+├── data/audiences.ts    ← per-view layout and copy
+├── data/client.ts       ← client-view content
+├── data/theme.ts        ← accent colours per view (mirrors index.css)
+├── lib/                 ← pure, unit- and mutation-tested logic
+├── context/             ← AudienceProvider (current view, remembered choice)
+├── components/          ← page sections (Hero, Services, Projects, …) and the welcome screen
 ├── components/ui/       ← reusable pieces (Reveal, Tag, ButtonLink, icons)
-├── hooks/               ← active-section tracking for the navbar
-└── index.css            ← design tokens and shared styles
-public/                  ← photo, favicon, social preview image, CV PDF
+├── hooks/               ← useAudience, active-section tracking, spotlight
+└── index.css            ← design tokens, per-view accents and shared styles
+public/                  ← photos, favicon, social preview image, CV PDF
 ```
 
 ---

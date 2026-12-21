@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { projects, type Project } from '../data/profile'
 import { findProject, parseWorkHash } from '../lib/projects'
 import { spotlight } from '../hooks/useSpotlight'
+import { SectionId } from '../types/audience'
 import { SectionHeader } from './ui/SectionHeader'
 import { Reveal } from './ui/Reveal'
 import { Tag } from './ui/Tag'
@@ -93,7 +94,7 @@ function LeadProject({ project, index, onOpen }: { project: Project; index: numb
     <article
       onClick={cardClick(onOpen)}
       onPointerMove={spotlight}
-      className="surface edge-signal spotlight group cursor-pointer overflow-hidden rounded-[var(--radius-xl)] bg-[radial-gradient(90%_70%_at_100%_0%,rgba(255,107,61,0.09),transparent_60%)]"
+      className="surface edge-signal spotlight group cursor-pointer overflow-hidden rounded-[var(--radius-xl)] bg-[radial-gradient(90%_70%_at_100%_0%,color-mix(in_oklab,var(--color-signal)_9%,transparent),transparent_60%)]"
     >
       <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
         <div className="flex flex-col lg:col-span-5">
@@ -289,7 +290,7 @@ export function Projects() {
     <section id="work" aria-labelledby="work-title" className="scroll-mt-20 border-t border-line py-28 md:py-36">
       <div className="container-page">
         <SectionHeader
-          index="01"
+          section={SectionId.Work}
           label="Selected work"
           id="work-title"
           title={

@@ -257,6 +257,7 @@ function DesktopSketch() {
   )
 }
 
+/** Manifest ERP: every stage of the job file is complete, billed and closed. */
 function CustomsSketch() {
   const stages = ['ETA', 'GD', 'DO', 'Gate', 'Bill']
   return (
@@ -265,13 +266,11 @@ function CustomsSketch() {
         {stages.map((s, i) => (
           <div key={s} className="flex flex-1 items-center last:flex-none">
             <span
-              className={`grid size-6 shrink-0 place-items-center rounded-full font-mono text-[0.5rem] ring-1 ring-inset ${
-                i < 3 ? 'bg-ok/[0.14] text-ok ring-ok/30' : i === 3 ? 'bg-signal/20 text-signal-soft ring-signal/40' : 'bg-white/[0.04] text-fg-subtle ring-white/10'
-              }`}
+              className="grid size-6 shrink-0 place-items-center rounded-full bg-ok/[0.14] font-mono text-[0.5rem] text-ok ring-1 ring-ok/30 ring-inset"
             >
               {s}
             </span>
-            {i < stages.length - 1 && <span className={`mx-1 h-px flex-1 ${i < 3 ? 'bg-ok/40' : 'bg-white/10'}`} />}
+            {i < stages.length - 1 && <span className="mx-1 h-px flex-1 bg-ok/40" />}
           </div>
         ))}
       </div>
@@ -279,12 +278,12 @@ function CustomsSketch() {
         <div className={`col-span-3 flex flex-col gap-2 p-3 ${panel}`}>
           <div className="mb-1 flex items-center justify-between">
             <Bar w="38%" tone="strong" />
-            <Pill label="JOB-0123" tone="neutral" />
+            <Pill label="JOB-0123 · Closed" tone="ok" />
           </div>
           {[
             { w: '64%', tag: 'Cleared', tone: 'ok' as const },
-            { w: '50%', tag: 'Assessment', tone: 'ice' as const },
-            { w: '58%', tag: 'Gate pass', tone: 'signal' as const },
+            { w: '50%', tag: 'Billed', tone: 'ok' as const },
+            { w: '58%', tag: 'Closed', tone: 'ok' as const },
           ].map((r, i) => (
             <div key={i} className={`flex items-center gap-2.5 px-2.5 py-1.5 ${panel}`}>
               <span className="size-2.5 shrink-0 rounded-sm bg-white/10" />
@@ -364,7 +363,7 @@ function CateringSketch() {
       {/* Public website: hero + menu cards */}
       <div className="flex flex-1 flex-col gap-2.5">
         <div
-          className={`flex h-[44%] flex-col justify-end gap-1.5 p-3 ${panel} bg-[linear-gradient(135deg,rgba(255,107,61,0.18),rgba(245,197,107,0.06)_45%,transparent_75%)]`}
+          className={`flex h-[44%] flex-col justify-end gap-1.5 p-3 ${panel} bg-[linear-gradient(135deg,color-mix(in_oklab,var(--color-signal)_18%,transparent),rgba(245,197,107,0.06)_45%,transparent_75%)]`}
         >
           <span className="h-2.5 w-1/2 rounded-full bg-white/25" />
           <Bar w="36%" />

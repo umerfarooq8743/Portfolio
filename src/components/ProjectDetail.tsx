@@ -128,7 +128,7 @@ function Body({ project, index, onNavigate }: { project: Project; index: number;
       <header className="relative isolate overflow-hidden">
         <div
           aria-hidden="true"
-          className="aurora absolute -top-48 right-[-15%] -z-10 h-[40rem] w-[55rem] bg-[radial-gradient(closest-side,rgba(255,107,61,0.18),transparent)]"
+          className="aurora absolute -top-48 right-[-15%] -z-10 h-[40rem] w-[55rem] glow [--glow-a:18%]"
         />
         <div aria-hidden="true" className="container-page absolute inset-x-0 top-0 -z-10 h-full">
           <div className="column-guides h-full w-full border-x border-white/[0.04]" />
@@ -189,7 +189,7 @@ function Body({ project, index, onNavigate }: { project: Project; index: number;
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shine group inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-[0.95rem] font-semibold text-signal-ink shadow-signal transition-colors hover:bg-[#ff7d55]"
+                  className="shine group inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-[0.95rem] font-semibold text-signal-ink shadow-signal transition-colors hover:bg-signal-hover"
                 >
                   {l.label}
                   <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

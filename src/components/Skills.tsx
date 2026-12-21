@@ -1,4 +1,5 @@
 import { alsoExplored, skillGroups } from '../data/profile'
+import { SectionId } from '../types/audience'
 import { SectionHeader } from './ui/SectionHeader'
 import { Reveal } from './ui/Reveal'
 import { Tag } from './ui/Tag'
@@ -10,7 +11,7 @@ export function Skills() {
     <section id="skills" aria-labelledby="skills-title" className="scroll-mt-20 border-t border-line py-28 md:py-36">
       <div className="container-page">
         <SectionHeader
-          index="05"
+          section={SectionId.Skills}
           label="Skills"
           id="skills-title"
           title={
@@ -49,7 +50,7 @@ export function Skills() {
               <Reveal
                 key={group.title}
                 delay={(i % 3) * 70}
-                className={`bg-bg p-6 sm:p-8 ${ai ? 'bg-[linear-gradient(160deg,rgba(169,193,255,0.07),transparent_60%)]' : ''}`}
+                className={`bg-bg p-6 sm:p-8 ${ai ? 'bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-ice)_7%,transparent),transparent_60%)]' : ''}`}
               >
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-fg">{group.title}</h3>

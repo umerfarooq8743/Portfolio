@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { profile, repos } from '../data/profile'
+import { SectionId } from '../types/audience'
 import { SectionHeader } from './ui/SectionHeader'
 import { Reveal } from './ui/Reveal'
 import { Tag } from './ui/Tag'
@@ -7,10 +8,10 @@ import { GitHubIcon } from './ui/BrandIcons'
 
 export function OpenSource() {
   return (
-    <section aria-labelledby="github-title" className="border-t border-line py-28 md:py-36">
+    <section id={SectionId.OpenSource} aria-labelledby="github-title" className="scroll-mt-20 border-t border-line py-28 md:py-36">
       <div className="container-page">
         <SectionHeader
-          index="06"
+          section={SectionId.OpenSource}
           label="On GitHub"
           id="github-title"
           title={
